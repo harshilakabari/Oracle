@@ -1,0 +1,37 @@
+CREATE TABLE SALESMAN (
+    SALESMANNO    VARCHAR2(6), -- Defines a VARCHAR2 column of length 6
+    SALESMANNAME  VARCHAR2(20)  NOT NULL, -- VARCHAR2(20), cannot be NULL
+    ADDRESS1      VARCHAR2(30)  NOT NULL, -- VARCHAR2(30), cannot be NULL
+    ADDRESS2      VARCHAR2(30), -- VARCHAR2(30), can be NULL
+    CITY          VARCHAR2(20), -- VARCHAR2(20), can be NULL
+    PINCODE       NUMBER(8),    -- NUMBER with total 8 digits (no decimal places specified, so it defaults to 8 precision, 0 scale)
+    STATE         VARCHAR2(20), -- VARCHAR2(20), can be NULL
+    SALAMT        NUMBER(8,2)   NOT NULL, -- NUMBER with 8 total digits, 2 after decimal, cannot be NULL
+    TGTTOGET      NUMBER(6,2)   NOT NULL, -- NUMBER with 6 total digits, 2 after decimal, cannot be NULL
+    YTDSALES      NUMBER(6,2)   NOT NULL, -- NUMBER with 6 total digits, 2 after decimal, cannot be NULL
+    REMARKS       VARCHAR2(60), -- VARCHAR2(60), can be NULL
+
+    Primary Key constraint
+    CONSTRAINT PK_SALESMAN PRIMARY KEY (SALESMANNO), -- Defines SALESMANNO as the primary key
+
+    Check constraint for SALESMANNO to start with 'S'
+    CONSTRAINT CHK_SALESMANNO_S CHECK (SUBSTR(SALESMANNO, 1, 1) = 'S'), -- Ensures the first character is 'S'
+
+    Check constraint for SALAMT to not be 0
+    CONSTRAINT CHK_SALAMT_NOT_ZERO CHECK (SALAMT != 0), -- Ensures SALAMT is not zero
+
+    Check constraint for TGTTOGET to not be 0
+    CONSTRAINT CHK_TGTTOGET_NOT_ZERO CHECK (TGTTOGET != 0), -- Ensures TGTTOGET is not zero
+
+    Check constraint for YTDSALES to not be 0
+    CONSTRAINT CHK_YTDSALES_NOT_ZERO CHECK (YTDSALES != 0) -- Ensures YTDSALES is not zero
+);
+
+INSERT INTO SALESMAN (SALESMANNO, SALESMANNAME, ADDRESS1, ADDRESS2, CITY, PINCODE, STATE, SALAMT, TGTTOGET, YTDSALES, REMARKS) VALUES
+('S00001', 'John Doe', '123 Main St', 'Apt 4B', 'New York', 10001, 'NY', 5000.00, 1000.00, 750.50, 'Excellent performance last quarter');
+
+INSERT INTO SALESMAN (SALESMANNO, SALESMANNAME, ADDRESS1, ADDRESS2, CITY, PINCODE, STATE, SALAMT, TGTTOGET, YTDSALES, REMARKS) VALUES
+('S00002', 'OMKAR', '65 Main St', 'NARIMAN', 'New York', 10001, 'MAHARASHTRA', 3000, 200, 100, 'GOOD'); 3000 200 100 Good
+
+SELECT * FROM SALESMAN
+
